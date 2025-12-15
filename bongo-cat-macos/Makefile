@@ -51,7 +51,7 @@ bundle: build-rust build-swift
 	chmod +x "$(BUNDLE_RESOURCES)/bongocat-daemon"
 	@echo "Copying icons..."
 	cp "$(SWIFT_SRC)/BongoCat/Assets.xcassets/MenuBarIcon.imageset/tray.png" "$(BUNDLE_RESOURCES)/tray.png"
-	cp "$(SWIFT_SRC)/BongoCat/Assets.xcassets/AppIcon.appiconset/icon_512x512.png" "$(BUNDLE_RESOURCES)/icon.png"
+	cp "$(SWIFT_SRC)/BongoCat/AppIcon.icns" "$(BUNDLE_RESOURCES)/AppIcon.icns"
 
 # Code sign the app (ad-hoc for personal use)
 codesign:
