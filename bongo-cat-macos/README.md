@@ -72,6 +72,44 @@ Or double-click `build/BongoCat.app`.
 
 The app requires **Accessibility permission** to monitor keyboard input for WPM calculation. On first launch, you'll be prompted to grant this permission in System Settings.
 
+## Code Signing & Distribution
+
+### List Available Certificates
+
+```bash
+make list-identities
+```
+
+### Build with Code Signing
+
+```bash
+# Ad-hoc signing (local development only)
+make
+
+# Proper signing with Developer ID
+make SIGNING_IDENTITY="Developer ID Application: Your Name (TEAMID)" TEAM_ID="TEAMID"
+```
+
+### Create Signed DMG
+
+```bash
+make dmg SIGNING_IDENTITY="Developer ID Application: Your Name (TEAMID)" TEAM_ID="TEAMID"
+```
+
+### Notarization (for public distribution)
+
+First, store your Apple credentials (one-time setup):
+
+```bash
+xcrun notarytool store-credentials "notary-profile" --apple-id your@email.com --team-id TEAMID
+```
+
+Then notarize:
+
+```bash
+make notarize SIGNING_IDENTITY="Developer ID Application: Your Name (TEAMID)" KEYCHAIN_PROFILE="notary-profile"
+```
+
 ## Development
 
 ### Run Tests
